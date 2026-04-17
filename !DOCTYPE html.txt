@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vineet Singh Gusain | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0a0a0a;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* LOADER */
+#loader{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.loader-circle{
+    width:60px;
+    height:60px;
+    border:5px solid #444;
+    border-top:5px solid #ff4d5a;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    100%{transform:rotate(360deg);}
+}
+
+/* HERO (PARALLAX) */
+.hero{
+    height:100vh;
+    background:url('your-body-image.jpg') center/cover fixed;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:3rem;
+}
+
+.typing{
+    color:#ff4d5a;
+    border-right:3px solid #ff4d5a;
+    white-space:nowrap;
+    overflow:hidden;
+}
+
+/* FADE IN */
+.fade{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* SECTION */
+section{
+    padding:80px 10%;
+}
+
+/* ABOUT */
+.about{
+    display:flex;
+    gap:50px;
+    align-items:center;
+}
+
+.about img{
+    width:300px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(255,77,90,0.4);
+}
+
+/* CARDS */
+.cards{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:#111;
+    padding:20px;
+    border-radius:15px;
+    transition:0.4s;
+    width:250px;
+}
+
+/* HOVER ANIMATION */
+.card:hover{
+    transform:translateY(-10px) scale(1.05);
+    box-shadow:0 0 20px #ff4d5a;
+}
+
+/* CERTIFICATES */
+.gallery{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.gallery img{
+    width:250px;
+    border-radius:10px;
+    transition:0.4s;
+}
+
+.gallery img:hover{
+    transform:scale(1.1);
+}
+
+/* BUTTON */
+.btn{
+    padding:12px 25px;
+    background:#ff4d5a;
+    border:none;
+    color:white;
+    border-radius:25px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:white;
+    color:black;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+    <div class="loader-circle"></div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <div>
+        <h1>I am <span class="typing"></span></h1>
+        <br>
+        <button class="btn">Explore</button>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section class="fade">
+    <div class="about">
+        <!-- REPLACE WITH YOUR IMAGE -->
+        <img src="your-body-image2.jpg">
+
+        <div>
+            <h2>About Me</h2>
+            <p>
+            My name is Vineet Singh Gusain, and I am a former professional bodybuilder with a deep passion for fitness, discipline, and healthy living. With years of experience in the fitness industry, I am currently working as a personal trainer at FitPro Gym, where I help individuals achieve their physical goals through structured training and proper guidance.
+            <br><br>
+            Alongside my practical experience, I have also studied a dietician course, which allows me to guide people not just in workouts but also in maintaining a balanced and nutritious diet.
+            <br><br>
+            I strongly believe that fitness is a combination of both physical training and proper nutrition. In addition to personal training, I actively guide school and college students about the importance of our traditional culture, healthy eating habits, and disciplined living.
+            <br><br>
+            My aim is to help young individuals stay focused on their goals, build a strong mindset, and lead a healthier and more successful life.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="fade">
+    <h2>What I Do</h2>
+    <div class="cards">
+        <div class="card">Personal Training</div>
+        <div class="card">Diet Guidance</div>
+        <div class="card">Student Mentorship</div>
+    </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="fade">
+    <h2>Achievements</h2>
+    <div class="gallery">
+        <!-- REPLACE WITH YOUR CERTIFICATE IMAGES -->
+        <img src="cert1.jpg">
+        <img src="cert2.jpg">
+        <img src="cert3.jpg">
+    </div>
+</section>
+
+<script>
+
+/* LOADER */
+window.addEventListener("load",()=>{
+    document.getElementById("loader").style.display="none";
+});
+
+/* TYPING EFFECT */
+const text = "Vineet Singh Gusain";
+let i = 0;
+function typing(){
+    if(i < text.length){
+        document.querySelector(".typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing,100);
+    }
+}
+typing();
+
+/* SCROLL REVEAL */
+const faders = document.querySelectorAll(".fade");
+
+window.addEventListener("scroll",()=>{
+    faders.forEach(el=>{
+        const top = el.getBoundingClientRect().top;
+        if(top < window.innerHeight - 100){
+            el.classList.add("show");
+        }
+    });
+});
+
+</script>
+
+</body>
+</html>
